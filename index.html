@@ -49,7 +49,7 @@
     }
 
     .app{
-      max-width:1200px;
+      max-width:1400px;
       margin:0 auto;
       padding:26px 18px 40px;
       position:relative;
@@ -65,62 +65,15 @@
       box-shadow:var(--shadow);
     }
 
-    .hero{
-      display:grid;
-      grid-template-columns:1.3fr .9fr;
-      gap:18px;
-      margin-bottom:18px;
-      animation:fadeUp .7s ease;
-    }
-
-    .hero-main,.hero-side,.panel{
+    .panel{
       padding:24px;
-    }
-
-    .hero-main h1{
-      margin:0 0 10px;
-      font-size:32px;
-      line-height:1.2;
-    }
-
-    .hero-main p{
-      margin:0;
-      color:var(--muted);
-      line-height:1.8;
-    }
-
-    .hero-side{
-      display:flex;
-      flex-direction:column;
-      gap:12px;
-    }
-
-    .mini{
-      padding:14px;
-      border-radius:14px;
-      background:rgba(255,255,255,.06);
-      border:1px solid rgba(255,255,255,.08);
-    }
-
-    .mini .label{
-      color:var(--muted);
-      font-size:13px;
-      margin-bottom:6px;
-    }
-
-    .mini .value{
-      font-size:18px;
-      font-weight:bold;
+      animation:fadeUp .85s ease;
     }
 
     .main-grid{
       display:grid;
-      grid-template-columns:1.15fr .85fr;
+      grid-template-columns:1.5fr 1fr;
       gap:18px;
-    }
-
-    .panel{
-      animation:fadeUp .85s ease;
     }
 
     .panel h2{
@@ -272,7 +225,7 @@
 
     .status-grid{
       display:grid;
-      grid-template-columns:1fr 1fr;
+      grid-template-columns:repeat(4, 1fr);
       gap:14px;
       margin-top:16px;
     }
@@ -313,13 +266,6 @@
       font-size:13px;
     }
 
-    .small-note{
-      margin-top:18px;
-      color:var(--muted);
-      font-size:13px;
-      line-height:1.8;
-    }
-
     @keyframes pulse{
       0%{box-shadow:0 0 0 0 rgba(16,185,129,.65)}
       70%{box-shadow:0 0 0 12px rgba(16,185,129,0)}
@@ -332,16 +278,11 @@
     }
 
     @media(max-width:900px){
-      .hero, .main-grid{
+      .main-grid{
         grid-template-columns:1fr;
       }
-
       .status-grid{
-        grid-template-columns:1fr;
-      }
-
-      .segmented{
-        grid-template-columns:1fr;
+        grid-template-columns:1fr 1fr;
       }
     }
   </style>
@@ -350,34 +291,7 @@
   <div class="grid-bg"></div>
 
   <div class="app">
-    <section class="hero">
-      <div class="hero-main glass">
-        <h1>لوحة التحكم الصوتية للروبوت الطبي</h1>
-        <p>
-          هذه الواجهة مخصصة لاستقبال الأوامر الصوتية من أكثر من مستخدم داخل النظام:
-          موظف الاستقبال، الممرض، والصيدلي. يتم تحويل الكلام إلى نص عبر المتصفح،
-          ثم إرساله إلى الروبوت ليحلله حسب الدور المختار ويُظهر المخرجات المناسبة.
-        </p>
-      </div>
-
-      <div class="hero-side glass">
-        <div class="mini">
-          <div class="label">حالة النظام</div>
-          <div class="value">Role-based Voice Command Parsing</div>
-        </div>
-        <div class="mini">
-          <div class="label">الاتصال</div>
-          <div class="value">WiFiManager + HTTP + STT</div>
-        </div>
-        <div class="mini">
-          <div class="label">الهدف الحالي</div>
-          <div class="value">Serial + LED Output Verification</div>
-        </div>
-      </div>
-    </section>
-
     <section class="main-grid">
-      <!-- Main -->
       <div class="panel glass">
         <h2>التواصل مع الروبوت</h2>
 
@@ -394,15 +308,14 @@
         <div class="input-group">
           <label class="label">اختر الشخص المتحكم</label>
           <div class="segmented">
-            <div class="segment active" data-role="receptionist" onclick="selectRole('receptionist')">أبو الريسبشن</div>
+            <div class="segment active" data-role="receptionist" onclick="selectRole('receptionist')">موظف الاستقبال</div>
             <div class="segment" data-role="nurse" onclick="selectRole('nurse')">الممرض</div>
             <div class="segment" data-role="pharmacist" onclick="selectRole('pharmacist')">الصيدلي</div>
           </div>
         </div>
 
         <div id="roleGuide" class="info-box">
-          <!-- dynamic -->
-        </div>
+          </div>
 
         <div class="input-group" style="margin-top:16px;">
           <label class="label">إدخال يدوي للنص (للاختبار)</label>
@@ -437,21 +350,14 @@
             <div id="debugLog" class="content">جاهز للعمل</div>
           </div>
         </div>
-
-        <div class="small-note">
-          الملاحظة الحالية: الموقع يرسل إلى ESP32 النص الكامل بالإضافة إلى الدور المختار،
-          والروبوت هو الذي يحلل الجملة ويفهم الصلاحيات والأوامر ويرسل المخرجات عبر Serial ويشغل الـ LED المناسب.
-        </div>
       </div>
 
-      <!-- side panel -->
       <div class="panel glass">
         <h2>إرشادات سريعة</h2>
-        <p class="muted">الأوامر المتاحة تتغير حسب الشخص المختار أعلاه.</p>
+        <p class="muted">الأوامر المتاحة تتغير حسب الشخص المختار.</p>
 
         <div id="roleExamples" class="info-box">
-          <!-- dynamic -->
-        </div>
+          </div>
       </div>
     </section>
   </div>
@@ -475,7 +381,7 @@
 
     const roleContent = {
       receptionist: {
-        title: "تعليمات أبو الريسبشن",
+        title: "تعليمات موظف الاستقبال",
         guide: `
           <h3>وظيفة هذا الدور</h3>
           <div>هذا المستخدم مسؤول عن استدعاء الروبوت إلى الاستقبال، ثم توجيه الزوار إلى الصيدلية أو غرفة الطوارئ.</div>
@@ -579,18 +485,18 @@
       };
 
       recognition.onresult = (event) => {
-  let finalText = "";
-  for (let i = event.resultIndex; i < event.results.length; ++i) {
-    if (event.results[i].isFinal) {          // ADD THIS CHECK
-      finalText += event.results[i][0].transcript + " ";
-    }
-  }
-  const text = finalText.trim().toLowerCase();
-  voiceOutput.innerText = text || voiceOutput.innerText;
-  if (text.length > 0) {
-    sendRecognizedText(text);
-  }
-};
+        let finalText = "";
+        for (let i = event.resultIndex; i < event.results.length; ++i) {
+          if (event.results[i].isFinal) {
+            finalText += event.results[i][0].transcript + " ";
+          }
+        }
+        const text = finalText.trim().toLowerCase();
+        voiceOutput.innerText = text || voiceOutput.innerText;
+        if (text.length > 0) {
+          sendRecognizedText(text);
+        }
+      };
 
       recognition.onend = () => {
         if (isRunning) {
@@ -668,7 +574,7 @@
         return;
       }
 
-      lastCommand.innerText = `[${selectedRole}] ${fullText}`;
+      lastCommand.innerText = `[${selectedRole === 'receptionist' ? 'موظف الاستقبال' : selectedRole === 'nurse' ? 'الممرض' : 'الصيدلي'}] ${fullText}`;
 
       try {
         const response = await fetch(`${baseUrl}/command?role=${encodeURIComponent(selectedRole)}&text=${encodeURIComponent(fullText)}`);
